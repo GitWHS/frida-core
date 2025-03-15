@@ -364,7 +364,7 @@ post_process_module = [
   files('tools/post-process-module.sh'),
   host_os,
   '>>>', strip, '<<<',
-  get_option('strip').to_string(),
+  '',
   install_name_tool,
   codesign,
 ]
