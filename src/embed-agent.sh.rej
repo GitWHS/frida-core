@@ -1,0 +1,19 @@
+diff a/src/embed-agent.sh b/src/embed-agent.sh	(rejected hunks)
+@@ -9,6 +9,7 @@ host_os=$6
+ resource_compiler=$7
+ resource_config=$8
+ lipo=$9
++custom_script="$output_dir/../../../../frida-core/src/anti-anti-frida.py"
+ 
+ priv_dir="$output_dir/frida-agent@emb"
+ 
+@@ -22,6 +23,9 @@ collect_generic_agent ()
+   else
+     touch "$embedded_agent"
+   fi
++  if [ -f "$custom_script" ]; then
++    python3 "$custom_script" "$embedded_agent"
++  fi
+   embedded_agents+=("$embedded_agent")
+ }
+ 
