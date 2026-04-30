@@ -214,7 +214,7 @@ namespace Frida {
 		private Cancellable io_cancellable = new Cancellable ();
 
 		private const double MIN_SERVER_CHECK_INTERVAL = 5.0;
-		private const string GADGET_APP_ID = "re.frida.Gadget";
+		private const string GADGET_APP_ID = "com.apple.Gadget";
 
 		public DroidyHostSession (Droidy.DeviceDetails device_details, ChannelProvider channel_provider) {
 			Object (
@@ -490,7 +490,7 @@ namespace Frida {
 				if (opts.has_selected_identifiers ()) {
 					gadget_is_selected = false;
 					opts.enumerate_selected_identifiers (identifier => {
-						if (identifier == "re.frida.Gadget")
+						if (identifier == "com.apple.Gadget")
 							gadget_is_selected = true;
 					});
 				}
@@ -1143,7 +1143,7 @@ namespace Frida {
 			try {
 				string device_serial = device_details.serial;
 				string instance_id = Uuid.string_random ().replace ("-", "");
-				string helper_path = "/data/local/tmp/frida-helper-" + instance_id + ".dex";
+				string helper_path = "/data/local/tmp/helper-" + instance_id + ".dex";
 
 				var helper_dex = new MemoryInputStream.from_bytes (new Bytes.static (HELPER_DEX));
 
@@ -1169,8 +1169,8 @@ namespace Frida {
 
 					shell.send_command (("CLASSPATH=%s app_process " +
 							"/data/local/tmp " +
-							"--nice-name=re.frida.helper " +
-							"re.frida.Helper " +
+							"--nice-name=com.apple.helper " +
+							"com.apple.Helper " +
 							"%s; " +
 							"rm -f %s; " +
 							"echo BYE.").printf (helper_path, instance_id, helper_path));
@@ -1269,7 +1269,7 @@ namespace Frida {
 				var client = yield Droidy.Client.open (cancellable);
 				try {
 					yield client.request ("host:transport:" + device_serial, cancellable);
-					yield client.request_protocol_change ("localabstract:/frida-helper-" + instance_id, cancellable);
+					yield client.request_protocol_change ("localabstract:/tmp/.agent-helper-" + instance_id, cancellable);
 				} catch (GLib.Error e) {
 					client.close.begin ();
 					throw_api_error (e);
@@ -1482,7 +1482,7 @@ namespace Frida {
 			}
 		}
 
-		/* Compiled from helper/re/frida/Helper.java */
+		/* Compiled from helper/com/apple/Helper.java */
 		private const uint8[] HELPER_DEX = {
 			0x64, 0x65, 0x78, 0x0a, 0x30, 0x33, 0x35, 0x00, 0x95, 0x6c, 0x1e, 0xee, 0xe7, 0x7d, 0x5d, 0xfc, 0xbd, 0x43, 0x1a,
 			0x78, 0x94, 0x6e, 0x5e, 0x0f, 0x96, 0x9b, 0x3b, 0x62, 0xed, 0x6a, 0x94, 0xc3, 0x38, 0x41, 0x00, 0x00, 0x70, 0x00,

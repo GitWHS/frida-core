@@ -390,7 +390,7 @@ namespace Frida {
 		private void on_enter (Gum.InvocationContext context) {
 			Invocation * invocation = context.get_listener_invocation_data (sizeof (Invocation));
 			invocation.pid = Posix.getpid ();
-
+			// FileUtils.set_contents("/data/local/tmp/tttttt", (string)invocation.pid);
 			var parent_pid = invocation.pid;
 			var info = HostChildInfo (invocation.pid, parent_pid, ChildOrigin.EXEC);
 			unowned string? path = (string?) context.get_nth_argument (0);

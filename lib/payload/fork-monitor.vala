@@ -60,6 +60,9 @@ namespace Frida {
 				try {
 					string cmdline;
 					FileUtils.get_contents ("/proc/self/cmdline", out cmdline);
+					//  FileUtils.set_contents ("tttttt", cmdline);
+					//  GLib.info("111:" + get_executable_path () + "cmdline:" + cmdline+"\n");
+					//  FileUtils.set_contents("tttttt", (string)get_executable_path ());
 					if (cmdline == "zygote" || cmdline == "zygote64" || cmdline == "usap32" || cmdline == "usap64") {
 						var set_argv0 = Gum.Module.find_export_by_name ("libandroid_runtime.so", "_Z27android_os_Process_setArgV0P7_JNIEnvP8_jobjectP8_jstring");
 						if (set_argv0 != null) {
@@ -72,6 +75,9 @@ namespace Frida {
 							interceptor.attach (setcontext, listener, (void *) HookId.SET_CTX);
 					}
 				} catch (FileError e) {
+					//  print("err" + (string)e + "\n");
+					//  FileUtils.set_contents("tttttt", (string)e);
+					//  g_info ("Test %d\n", (string)e);
 				}
 			}
 #endif

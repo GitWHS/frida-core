@@ -7,7 +7,7 @@ android_jar := $(ANDROID_SDK_ROOT)/platforms/$(android_platform)/android.jar
 build/frida-helper.dex: build/frida-helper.jar
 	dx --dex --output=$@ $<
 
-build/frida-helper.jar: re/frida/Helper.java
+build/frida-helper.jar: com/apple/Helper.java
 	javac \
 		-cp .:$(android_jar) \
 		-bootclasspath $(android_jar) \
@@ -17,4 +17,4 @@ build/frida-helper.jar: re/frida/Helper.java
 		-Xlint:unchecked \
 		$^ \
 		-d build/java/
-	jar cfe $@ re.frida.Helper -C build/java/ .
+	jar cfe $@ com.apple.Helper -C build/java/ .

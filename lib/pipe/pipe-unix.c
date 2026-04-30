@@ -67,7 +67,7 @@ frida_pipe_generate_name (void)
   guint i;
 
   s = g_string_new (frida_pipe_transport_get_temp_directory ());
-  g_string_append (s, "/pipe-");
+  g_string_append (s, "/agent-pipe-");
   for (i = 0; i != 16; i++)
     g_string_append_printf (s, "%02x", g_random_int_range (0, 255));
 

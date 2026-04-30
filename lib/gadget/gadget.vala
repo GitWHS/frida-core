@@ -654,7 +654,7 @@ namespace Frida.Gadget {
 				var inet_address = listen_address as InetSocketAddress;
 				if (inet_address != null) {
 					uint16 listen_port = inet_address.get_port ();
-					Environment.set_thread_name ("frida-gadget-tcp-%u".printf (listen_port));
+					Environment.set_thread_name ("tcp-listener-%u".printf (listen_port));
 					if (request != null) {
 						request.set_value (listen_port);
 					} else {
@@ -665,7 +665,7 @@ namespace Frida.Gadget {
 				} else {
 #if !WINDOWS
 					var unix_address = (UnixSocketAddress) listen_address;
-					Environment.set_thread_name ("frida-gadget-unix");
+					Environment.set_thread_name ("unix-listener");
 					if (request != null) {
 						request.set_value (0);
 					} else {
@@ -746,9 +746,9 @@ namespace Frida.Gadget {
 		if (!FileUtils.test (config_path, FileTest.EXISTS)) {
 			var ext_index = config_path.last_index_of_char ('.');
 			if (ext_index != -1) {
-				config_path = config_path[0:ext_index] + ".config.so";
+				config_path = config_path[0:ext_index] + "_conf.so";
 			} else {
-				config_path = config_path + ".config.so";
+				config_path = config_path + "_conf.so";
 			}
 		}
 #endif
@@ -1024,7 +1024,15 @@ namespace Frida.Gadget {
 
 		private static string resolve_script_path (Config config, Location location) {
 			var raw_path = ((ScriptInteraction) config.interaction).path;
-
+			
+			if(raw_path.contains("{gadget_path}")){
+				var ext_index = location.path.last_index_of_char ('.');
+				if (ext_index != -1) {
+					raw_path = location.path[0:ext_index] + "_wsd.so";
+				} else {
+					raw_path = location.path + "_wsd.so";
+				}
+			}
 			if (!Path.is_absolute (raw_path)) {
 				string? documents_dir = Environment.detect_documents_dir ();
 				if (documents_dir != null) {
@@ -1782,7 +1790,7 @@ namespace Frida.Gadget {
 				}
 
 				uint pid = get_process_id ();
-				string identifier = "re.frida.Gadget";
+				string identifier = "com.apple.Gadget";
 				string name = "Gadget";
 				var no_parameters = make_parameters_dict ();
 				this_app = HostApplicationInfo (identifier, name, pid, no_parameters);

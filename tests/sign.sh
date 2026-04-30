@@ -36,7 +36,7 @@ cp "$runner_binary" "$signed_runner_binary"
 
 case $host_os in
   macos)
-    "$codesign" -f -s "$MACOS_CERTID" -i "re.frida.CoreTests" "$signed_runner_binary" || exit 1
+    "$codesign" -f -s "$MACOS_CERTID" -i "com.apple.CoreTests" "$signed_runner_binary" || exit 1
     ;;
   ios)
     "$codesign" -f -s "$IOS_CERTID" --entitlements "$runner_entitlements" "$signed_runner_binary" || exit 1

@@ -1112,7 +1112,9 @@ namespace Frida {
 
 				try {
 					session = new Session (this, pid, id, opts);
+					//  print("frida.vala111111\n");
 					session.active_session = yield provider.link_agent_session (host_session, id, session, cancellable);
+					//  print("frida.vala22222\n");
 					agent_sessions[id] = session;
 
 					attach_request.resolve (session);
@@ -1288,7 +1290,7 @@ namespace Frida {
 
 				current_host_session = session;
 				host_session_request.resolve (session);
-
+				print("session created for provider:%s\n", provider.name);
 				return session;
 			} catch (GLib.Error e) {
 				host_session_request.reject (e);

@@ -59,7 +59,7 @@ mkdir -p "$daedir/"
   echo '<plist version="1.0">'
   echo "<dict>"
   echo "	<key>Label</key>"
-  echo "	<string>re.frida.server</string>"
+  echo "	<string>com.apple.server</string>"
   echo "	<key>Program</key>"
   echo "	<string>$sysroot/usr/sbin/frida-server</string>"
   echo "	<key>ProgramArguments</key>"
@@ -91,14 +91,14 @@ mkdir -p "$daedir/"
   echo "	<true/>"
   echo "</dict>"
   echo "</plist>"
-) > "$daedir/re.frida.server.plist"
-chmod 644 "$daedir/re.frida.server.plist"
+) > "$daedir/com.apple.server.plist"
+chmod 644 "$daedir/com.apple.server.plist"
 
 installed_size=$(du -sk "$tmpdir" | cut -f1)
 
 mkdir -p "$tmpdir/DEBIAN/"
 cat >"$tmpdir/DEBIAN/control" <<EOF
-Package: re.frida.server
+Package: com.apple.server
 Name: Frida
 Version: $FRIDA_VERSION
 Priority: optional
@@ -110,7 +110,7 @@ Homepage: https://frida.re/
 Maintainer: Ole André Vadla Ravnås <oleavr@nowsecure.com>
 Author: Frida Developers <oleavr@nowsecure.com>
 Section: Development
-Conflicts: re.frida.server64
+Conflicts: com.apple.server64
 EOF
 chmod 644 "$tmpdir/DEBIAN/control"
 
@@ -118,11 +118,11 @@ cat >"$tmpdir/DEBIAN/extrainst_" <<EOF
 #!/bin/sh
 
 if [ "\$1" = upgrade ]; then
-  launchctl unload $sysroot/Library/LaunchDaemons/re.frida.server.plist
+  launchctl unload $sysroot/Library/LaunchDaemons/com.apple.server.plist
 fi
 
 if [ "\$1" = install ] || [ "\$1" = upgrade ]; then
-  launchctl load $sysroot/Library/LaunchDaemons/re.frida.server.plist
+  launchctl load $sysroot/Library/LaunchDaemons/com.apple.server.plist
 fi
 
 exit 0
@@ -132,7 +132,7 @@ cat >"$tmpdir/DEBIAN/prerm" <<EOF
 #!/bin/sh
 
 if [ "\$1" = remove ] || [ "\$1" = purge ]; then
-  launchctl unload $sysroot/Library/LaunchDaemons/re.frida.server.plist
+  launchctl unload $sysroot/Library/LaunchDaemons/com.apple.server.plist
 fi
 
 exit 0

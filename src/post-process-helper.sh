@@ -61,7 +61,7 @@ case $host_os in
   macos|ios|watchos|tvos)
     case $host_os in
       macos)
-        "$codesign" -f -s "$MACOS_CERTID" -i "re.frida.Helper" "$intermediate_path" || exit 1
+        "$codesign" -f -s "$MACOS_CERTID" -i "com.apple.Helper" "$intermediate_path" || exit 1
         ;;
       ios)
         "$codesign" -f -s "$IOS_CERTID" --entitlements "$input_entitlements_path" "$intermediate_path" || exit 1

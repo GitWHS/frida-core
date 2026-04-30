@@ -16,6 +16,8 @@ priv_dir="$output_dir/frida-agent@emb"
 
 mkdir -p "$priv_dir"
 
+custom_script="$output_dir/../../../../frida-core/src/anti-anti-frida.py"
+
 collect_windows_agent ()
 {
   embedded_agent="$priv_dir/frida-agent-$2.dll"
@@ -30,6 +32,9 @@ collect_windows_agent ()
     touch "$embedded_dbghelp"
     touch "$embedded_symsrv"
   fi
+  if [ -f "$custom_script" ]; then
+    python3 "$custom_script" "$embedded_agent"
+  fi
   embedded_assets+=("$embedded_agent" "$embedded_dbghelp" "$embedded_symsrv")
 }
 
@@ -41,6 +46,9 @@ collect_unix_agent ()
   else
     touch "$embedded_agent"
   fi
+  if [ -f "$custom_script" ]; then
+    python3 "$custom_script" "$embedded_agent"
+  fi
   embedded_assets+=("$embedded_agent")
 }
 
@@ -51,6 +59,9 @@ case $host_os in
     collect_windows_agent "$agent_modern" 64
     collect_windows_agent "$agent_legacy" 32
 
+    if [ -f "$custom_script" ]; then
+      python3 "$custom_script" "$embedded_agent"
+    fi
     exec "$resource_compiler" --toolchain=gnu -c "$resource_config" -o "$output_dir/frida-data-agent" "${embedded_assets[@]}"
     ;;
   macos|ios|watchos|tvos)
@@ -67,6 +78,9 @@ case $host_os in
       exit 1
     fi
 
+    if [ -f "$custom_script" ]; then
+      python3 "$custom_script" "$embedded_agent"
+    fi
     exec "$resource_compiler" --toolchain=apple -c "$resource_config" -o "$output_dir/frida-data-agent" "$embedded_agent"
     ;;
   freebsd|qnx)
@@ -81,6 +95,9 @@ case $host_os in
       exit 1
     fi
 
+    if [ -f "$custom_script" ]; then
+      python3 "$custom_script" "$embedded_agent"
+    fi
     exec "$resource_compiler" --toolchain=gnu -c "$resource_config" -o "$output_dir/frida-data-agent" "$embedded_agent"
     ;;
   *)

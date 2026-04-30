@@ -120,7 +120,7 @@ namespace Frida {
 			var symsrv32 = Frida.Data.Agent.get_symsrv_32_dll_blob ();
 			var symsrv64 = Frida.Data.Agent.get_symsrv_64_dll_blob ();
 
-			agent = new AgentDescriptor (PathTemplate ("<arch>\\frida-agent.dll"),
+			agent = new AgentDescriptor (PathTemplate ("<arch>\\agent.dll"),
 				new Bytes.static (blob32.data),
 				new Bytes.static (blob64.data),
 				new AgentResource[] {
@@ -274,7 +274,7 @@ namespace Frida {
 			var stream_request = Pipe.open (t.local_address, cancellable);
 
 			var winjector = injector as Winjector;
-			var id = yield winjector.inject_library_resource (pid, agent, "frida_agent_main",
+			var id = yield winjector.inject_library_resource (pid, agent, "rarara_agent_main",
 				make_agent_parameters (pid, t.remote_address, options), cancellable);
 			injectee_by_pid[pid] = id;
 

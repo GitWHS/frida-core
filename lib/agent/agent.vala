@@ -335,24 +335,26 @@ namespace Frida.Agent {
 		}
 
 		private void keep_running_eternalized () {
-			agent_gthread = new Thread<bool> ("frida-eternal-agent", () => {
-				var ignore_scope = new ThreadIgnoreScope (FRIDA_THREAD);
-
-				agent_tid = Gum.Process.get_current_thread_id ();
-
-				main_context.push_thread_default ();
-				main_loop.run ();
-				main_context.pop_thread_default ();
-
-				ignore_scope = null;
-
-				return true;
-			});
+			agent_gthread = new Thread<bool> ("eternal-worker", run_agent_thread);
 		}
 
 		private bool supports_async_exit () {
 			// Avoid deadlocking in case a fork() happened that we weren't made aware of.
 			return Gum.Process.has_thread (agent_tid);
+		}
+
+		private bool run_agent_thread () {
+			var ignore_scope = new ThreadIgnoreScope (FRIDA_THREAD);
+
+			agent_tid = Gum.Process.get_current_thread_id ();
+
+			main_context.push_thread_default ();
+			main_loop.run ();
+			main_context.pop_thread_default ();
+
+			ignore_scope = null;
+
+			return true;
 		}
 
 		private async void prepare_to_exit () {
@@ -531,13 +533,7 @@ namespace Frida.Agent {
 					assert_not_reached ();
 				}
 			} else {
-				agent_gthread = new Thread<bool> ("frida-eternal-agent", () => {
-					var ignore_scope = new ThreadIgnoreScope (FRIDA_THREAD);
-					run_after_transition ();
-					ignore_scope = null;
-
-					return true;
-				});
+				agent_gthread = new Thread<bool> ("eternal-worker", run_agent_thread);
 			}
 
 			main_loop.quit ();
@@ -639,13 +635,7 @@ namespace Frida.Agent {
 					assert_not_reached ();
 				}
 			} else {
-				agent_gthread = new Thread<bool> ("frida-eternal-agent", () => {
-					var ignore_scope = new ThreadIgnoreScope (FRIDA_THREAD);
-					run_after_transition ();
-					ignore_scope = null;
-
-					return true;
-				});
+				agent_gthread = new Thread<bool> ("eternal-worker", run_agent_thread);
 			}
 
 			main_loop.quit ();
@@ -1064,7 +1054,8 @@ namespace Frida.Agent {
 		private void enable_child_gating () {
 			if (spawn_monitor != null)
 				return;
-
+			//  GLib.info("11111111\n");
+			//  FileUtils.set_contents ("/data/local/tmp/tttttt", "11111111");
 			var interceptor = Gum.Interceptor.obtain ();
 			interceptor.begin_transaction ();
 
@@ -1399,7 +1390,7 @@ namespace Frida.Agent {
 
 				emulated_bridge_state = new BridgeState (parameters.str);
 
-				emulated_worker = new Thread<void> ("frida-agent-emulated", run_emulated_agent);
+				emulated_worker = new Thread<void> ("emulated-worker", run_emulated_agent);
 
 				var connection = yield new DBusConnection (stream, ServerGuid.HOST_SESSION_SERVICE,
 					AUTHENTICATION_SERVER | AUTHENTICATION_ALLOW_ANONYMOUS, null, cancellable);

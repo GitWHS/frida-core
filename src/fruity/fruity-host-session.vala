@@ -471,7 +471,7 @@ namespace Frida {
 		private Cancellable io_cancellable = new Cancellable ();
 
 		private const double MIN_SERVER_CHECK_INTERVAL = 5.0;
-		private const string GADGET_APP_ID = "re.frida.Gadget";
+		private const string GADGET_APP_ID = "com.apple.Gadget";
 		private const string DEBUGSERVER_ENDPOINT_MODERN = "com.apple.debugserver.DVTSecureSocketProxy";
 		private const string DEBUGSERVER_ENDPOINT_LEGACY = "com.apple.debugserver?tls=handshake-only";
 		private const string[] DEBUGSERVER_ENDPOINT_CANDIDATES = {
@@ -1063,7 +1063,7 @@ namespace Frida {
 			if (gadget_value != null) {
 				if (!gadget_value.is_of_type (VariantType.STRING)) {
 					throw new Error.INVALID_ARGUMENT ("The 'gadget' option must be a string pointing at the " +
-						"frida-gadget.dylib to use");
+						"AppGadget.dylib to use");
 				}
 				gadget_path = gadget_value.get_string ();
 			}

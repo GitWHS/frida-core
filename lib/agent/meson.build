@@ -24,7 +24,7 @@ if host_os_family == 'windows'
   extra_link_args += '-Wl,--retain-symbols-file,' + (meson.current_source_dir() / symfile)
   extra_link_depends += symfile
 elif host_os_family == 'darwin'
-  extra_link_args += '-Wl,-exported_symbol,_frida_agent_main'
+  extra_link_args += '-Wl,-exported_symbol,_agent_main'
 else
   symscript = 'frida-agent.version'
   extra_link_args += '-Wl,--version-script,' + (meson.current_source_dir() / symscript)

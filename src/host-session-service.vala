@@ -449,7 +449,7 @@ namespace Frida {
 				promise.resolve (entry);
 			} catch (GLib.Error e) {
 				if (e is IOError.CANCELLED && (cancellable == null || !cancellable.is_cancelled ())) {
-					e = new Error.PROCESS_NOT_RESPONDING ("Process with pid %u either refused to load frida-agent, " +
+					e = new Error.PROCESS_NOT_RESPONDING ("Process with pid %u either refused to load agent, " +
 						"or terminated during injection", pid);
 				}
 
@@ -529,6 +529,7 @@ namespace Frida {
 
 		public async AgentSession link_agent_session (AgentSessionId id, AgentMessageSink sink,
 				Cancellable? cancellable) throws Error, IOError {
+					//  print("link_agent_session1111\n");
 			AgentSessionEntry? entry = agent_sessions[id];
 			if (entry == null)
 				throw new Error.INVALID_ARGUMENT ("Invalid session ID");
@@ -539,6 +540,11 @@ namespace Frida {
 			try {
 				session = yield connection.get_proxy (null, ObjectPath.for_agent_session (id), DO_NOT_LOAD_PROPERTIES,
 					cancellable);
+				print("link_agent_session2222\n");
+				DBusProxy proxy = session as DBusProxy;
+				proxy.set_default_timeout(120*1000);
+				session = proxy as AgentSession;
+				print("link_agent_session3333\n");
 			} catch (IOError e) {
 				throw_dbus_error (e);
 			}
@@ -1343,9 +1349,9 @@ namespace Frida {
 
 				try {
 					session_id = yield host_session.attach (target_pid, attach_options, cancellable);
-
+					//  print("link_agent_session88888\n");
 					session = yield host_session.link_agent_session (session_id, (AgentMessageSink) this, cancellable);
-
+					//  print("link_agent_session99999\n");
 					string? source = yield load_source (cancellable);
 					if (source != null) {
 						var options = new ScriptOptions ();

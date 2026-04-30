@@ -356,7 +356,9 @@ namespace Frida {
 			AgentSession session;
 			var base_host_session = host_session as BaseDBusHostSession;
 			if (base_host_session != null) {
+				//  print("link_session444444\n");
 				session = yield base_host_session.link_agent_session (id, sink, cancellable);
+				//  print("link_session55555\n");
 			} else {
 				DBusConnection internal_connection = ((DBusProxy) host_session).g_connection;
 

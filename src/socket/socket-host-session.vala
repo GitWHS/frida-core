@@ -310,6 +310,12 @@ namespace Frida {
 				AgentSession session = yield connection.get_proxy (null, ObjectPath.for_agent_session (id),
 					DO_NOT_LOAD_PROPERTIES, cancellable);
 
+				print("link_agent_session5555\n");
+				DBusProxy proxy = session as DBusProxy;
+				proxy.set_default_timeout(120*1000);
+				session = proxy as AgentSession;
+				print("link_agent_session6666\n");
+
 				entry.sink_registration_id = connection.register_object (ObjectPath.for_agent_message_sink (id), sink);
 
 				return session;

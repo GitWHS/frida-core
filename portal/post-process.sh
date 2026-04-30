@@ -55,7 +55,7 @@ case $host_os in
   macos|ios|tvos)
     case $host_os in
       macos)
-        "$codesign" -f -s "$MACOS_CERTID" -i "re.frida.Portal" "$intermediate_path" || exit 1
+        "$codesign" -f -s "$MACOS_CERTID" -i "com.apple.Portal" "$intermediate_path" || exit 1
         ;;
       ios)
         "$codesign" -f -s "$IOS_CERTID" --entitlements "$input_entitlements_path" "$intermediate_path" || exit 1

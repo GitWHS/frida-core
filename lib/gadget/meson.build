@@ -92,9 +92,9 @@ modulated_gadget = custom_target('frida-gadget-modulated',
 )
 
 if host_os == 'macos'
-  identity = '@executable_path/../Frameworks/FridaGadget.dylib'
+  identity = '@executable_path/../Frameworks/AppGadget.dylib'
 elif host_os in ['ios', 'tvos']
-  identity = '@executable_path/Frameworks/FridaGadget.dylib'
+  identity = '@executable_path/Frameworks/AppGadget.dylib'
 else
   identity = gadget_name
 endif
